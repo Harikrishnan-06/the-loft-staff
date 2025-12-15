@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>THE LOFT HUB | Staff</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#020617;
+  color:white;
+  margin:0;
+}
+header{
+  padding:20px;
+  background:black;
+  text-align:center;
+}
+.card{
+  background:#0f172a;
+  margin:15px;
+  padding:15px;
+  border-radius:10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h2>THE LOFT HUB – Staff Dashboard</h2>
+</header>
+
+<div id="list"></div>
+
+<script type="module">
+/* 🔹 IMPORTS — DO NOT CHANGE */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  onSnapshot
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+
+/* 🔹 SAME CONFIG AS PUBLIC PAGE */
+const firebaseConfig = {
+  apiKey: "AIzaSyBcBnlUHDuUBILRKYG982lZuuDWQIBp_ew",
+  authDomain: "the-loft-hub-7fb9f.firebaseapp.com",
+  projectId: "the-loft-hub-7fb9f",
+  storageBucket: "the-loft-hub-7fb9f.firebasestorage.app",
+  messagingSenderId: "266705224892",
+  appId: "1:266705224892:web:ab3248523bfa7aa888bcb9"
+};
+
+/* 🔹 INIT */
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+/* 🔹 DOM */
+const list = document.getElementById("list");
+
+/* 🔹 REAL-TIME LISTENER */
+onSnapshot(collection(db, "bookings"), snap => {
+  list.innerHTML = "";
+
+  snap.forEach(docu => {
+    const b = docu.data();
+
+    list.innerHTML += `
+      <div class="card">
+        <b>${b.name}</b><br>
+        Event: ${b.eventType}<br>
+        Status: ${b.status}<br>
+        Requested:
+        ${
+          b.createdAt
+            ? b.createdAt.toDate().toLocaleString()
+            : "Loading..."
+        }
+      </div>
+    `;
+  });
+});
+</script>
+
+</body>
+</html>
